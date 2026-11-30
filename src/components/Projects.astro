@@ -163,6 +163,14 @@ const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
             </div>
           )}
           <!-- Problem -->
+          {detail.images?.map((image: { src: string; alt: string; caption: string }) => (
+            <figure class="space-y-2">
+              <a href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`${image.caption} 원본 크게 보기`}>
+                <img src={image.src} alt={image.alt} loading="lazy" decoding="async" class="w-full h-auto rounded-lg border border-gray-200" />
+              </a>
+              <figcaption class="text-sm text-gray-500">{image.caption} · 클릭하면 원본을 볼 수 있습니다.</figcaption>
+            </figure>
+          ))}
           <div>
             <h4 class="text-sm font-bold uppercase tracking-widest mb-2" style={`color: ${siteConfig.accentColor}`}>Problem</h4>
             <p class="text-sm sm:text-base text-gray-600 leading-relaxed">{detail.problem}</p>
@@ -208,6 +216,22 @@ const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
           </div>
 
           <!-- Skills -->
+          {detail.caseStudy && (
+            <section class="space-y-4 border-t border-gray-100 pt-6" aria-labelledby={`case-study-${index}`}>
+              <h4 id={`case-study-${index}`} class="text-base font-bold text-gray-900">{detail.caseStudy.title}</h4>
+              <p class="text-sm sm:text-base text-gray-600 leading-relaxed">{detail.caseStudy.description}</p>
+              <ol class="list-decimal pl-5 space-y-2 text-sm sm:text-base text-gray-600 leading-relaxed">
+                {detail.caseStudy.steps.map((step: string) => <li>{step}</li>)}
+              </ol>
+              <figure class="space-y-2">
+                <a href={detail.caseStudy.image.src} target="_blank" rel="noopener noreferrer" aria-label={`${detail.caseStudy.image.caption} 원본 크게 보기`}>
+                  <img src={detail.caseStudy.image.src} alt={detail.caseStudy.image.alt} loading="lazy" decoding="async" class="w-full h-auto rounded-lg border border-gray-200" />
+                </a>
+                <figcaption class="text-sm text-gray-500">{detail.caseStudy.image.caption} · 클릭하면 원본을 볼 수 있습니다.</figcaption>
+              </figure>
+              <p class="text-sm text-gray-500 leading-relaxed">{detail.caseStudy.note}</p>
+            </section>
+          )}
           {project.skills && project.skills.length > 0 && (
             <div class="pt-2 border-t border-gray-100">
               <div class="flex flex-wrap gap-2">
