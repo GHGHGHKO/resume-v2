@@ -1,43 +1,58 @@
 ---
-import Header from "../components/Header.astro";
-import Hero from "../components/Hero.astro";
-import About from "../components/About.astro";
-import Projects from "../components/Projects.astro";
-import Experience from "../components/Experience.astro";
-import Education from "../components/Education.astro";
-import Activities from "../components/Activities.astro";
-import Footer from "../components/Footer.astro";
-import { siteConfig } from "../config";
-import Analytics from "@vercel/analytics/astro";
-import "../styles/global.css";
+import { siteConfig as profile } from '../config';
+import '../styles/global.css';
+const sections = [['about','소개'],['projects','프로젝트'],['experience','경력'],['activities','활동']];
 ---
-
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={profile.description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <meta name="description" content={siteConfig.description} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap"
-      rel="stylesheet"
-    />
-    <title>{siteConfig.name} - {siteConfig.title}</title>
-    <Analytics />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <title>{profile.name} — Backend Engineer</title>
   </head>
   <body>
-    <Header />
-    <section>
-      <Hero />
-      <About />
-      <Projects />
-      <Experience />
-      <Education />
-      <Activities />
-    </section>
-    <Footer />
+    <a class="skip-link" href="#main">본문으로 이동</a>
+    <header class="site-header">
+      <a class="wordmark" href="#">HG<span>.</span></a>
+      <nav aria-label="주요 메뉴">{sections.map(([id,label])=><a href={`#${id}`}>{label}</a>)}</nav>
+      <a class="header-contact" href={`mailto:${profile.social.email}`}>연락하기</a>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">BACKEND ENGINEER · AI AGENT BUILDER</p>
+          <h1 id="hero-title">서비스를 견고하게,<br />개발을 <span>더 깊이.</span></h1>
+          <div class="hero-intro"><strong>고형규</strong><span>Java · Spring Boot · AWS</span></div>
+          <p class="hero-description">인증과 운영의 문제를 풀고,<br />코드 너머의 맥락을 읽는 AI Agent를 만듭니다.</p>
+          <div class="hero-actions"><a class="button primary" href="#projects">대표 프로젝트 보기</a><a class="button" href={profile.social.github} target="_blank" rel="noopener noreferrer">GitHub</a><button class="button print-button" type="button">이력서 인쇄</button></div>
+        </div>
+        <div class="portrait-wrap"><img src={profile.profilePhoto} alt="백엔드 엔지니어 고형규" width="420" height="500" fetchpriority="high" /><div class="portrait-caption"><span>고형규 / KO HYEONG GYU</span><span>Backend Engineer</span></div></div>
+        <div class="hero-bottom"><span>GS리테일 · 통합서비스팀</span><span>인증·인가 / 서비스 운영 / AI 자동화</span></div>
+      </section>
+      <section id="about" class="content-section intro-section">
+        <div class="section-label"><p class="eyebrow">ABOUT</p><h2>설계부터 운영까지,<br />문제를 끝까지.</h2></div>
+        <div><p class="about-copy">{profile.aboutMe}</p><div class="skills">{profile.skills.map(skill=><span>{skill}</span>)}</div></div>
+      </section>
+      <section id="projects" class="content-section projects-section">
+        <div class="section-top"><div><p class="eyebrow">SELECTED WORK</p><h2>주요 프로젝트</h2></div><p>문제의 배경, 기술적 선택, 확인한 결과.</p></div>
+        <div class="project-grid">{profile.projects.map((project,index)=><article class:list={['project',{'featured':index<2}]}>
+          <div class="project-kicker">{index===0?'AI ENGINEERING':index===1?'AUTHENTICATION':'BACKEND & OPERATIONS'}</div>
+          <h3>{project.name}</h3><p class="project-description">{project.description}</p>
+          {index===0&&<div class="project-proof"><strong>85 / 91 PR</strong><span>대상 PR 리뷰율 약 93% · 2026.10.19–11.08 공개 집계</span></div>}
+          {index===1&&<div class="project-proof"><strong>2025.04 서비스 오픈</strong><span>우리동네GS · 소터기 · 택배장비 · 방문택배 적용</span></div>}
+          <div class="skills compact">{project.skills.map(skill=><span>{skill}</span>)}</div>
+          <details><summary>설계와 결과 자세히 보기<span aria-hidden="true">+</span></summary><div class="project-detail"><h4>문제</h4><p>{project.detail.problem}</p>{([['판단',project.detail.analyze],['구현',project.detail.action],['결과',project.detail.result]] as const).map(([label,items])=><div><h4>{label}</h4><ul>{items.map(item=><li>{item}</li>)}</ul></div>)}</div></details>
+          {project.links.length>0&&<div class="project-links">{project.links.map(link=><a href={link.url} target="_blank" rel="noopener noreferrer">{link.name}</a>)}</div>}
+        </article>)}</div>
+      </section>
+      <section id="experience" class="content-section intro-section"><div class="section-label"><p class="eyebrow">EXPERIENCE</p><h2>경력</h2><p class="section-note">GS네트웍스에서 GS리테일로<br />2022.10 사내 인사이동</p></div><div class="timeline">{profile.experience.map(exp=><article class="career"><p class="date">{exp.dateRange}</p><h3>{exp.company}</h3><p class="role">{exp.title}</p><ul>{exp.bullets.map(bullet=><li>{bullet}</li>)}</ul></article>)}</div></section>
+      <section id="activities" class="content-section intro-section"><div class="section-label"><p class="eyebrow">BEYOND THE CODE</p><h2>기록과 공유</h2></div><div>{profile.activities.map(activity=><article class="activity"><p class="date">{activity.dateRange} · {activity.organization}</p><h3>{activity.link?<a href={activity.link} target="_blank" rel="noopener noreferrer">{activity.name}</a>:activity.name}</h3>{activity.bullets.map(bullet=><p>{bullet}</p>)}</article>)}<div class="education"><p class="eyebrow">EDUCATION</p>{profile.education.map(edu=><article><h3>{edu.school}</h3><p>{edu.degree} · {edu.dateRange}</p><ul>{edu.achievements.map(item=><li>{item}</li>)}</ul></article>)}</div></div></section>
+    </main>
+    <footer><p class="eyebrow">LET’S CONNECT</p><h2>함께 풀어갈 문제가 있다면.</h2><a class="email" href={`mailto:${profile.social.email}`}>{profile.social.email}</a><div class="footer-bottom"><span>© {new Date().getFullYear()} 고형규</span><a href="https://github.com/RyanFitzgerald/devportfolio" target="_blank" rel="noopener noreferrer">Based on DevPortfolio</a><a href="#">맨 위로</a></div></footer>
+    <script>document.querySelector('.print-button')?.addEventListener('click',()=>window.print());</script>
   </body>
 </html>
