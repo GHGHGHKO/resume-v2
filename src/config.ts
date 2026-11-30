@@ -3,7 +3,7 @@ export const siteConfig = {
   "title": "백엔드 엔지니어 | Java · Spring Boot · AWS",
   "description": "고형규의 백엔드 엔지니어 포트폴리오",
   "accentColor": "#1d4ed8",
-  "profilePhoto": "/profile.jpg",
+  "profilePhoto": "https://pub-1d62bbed806549fe95a5676d3fc13a50.r2.dev/profile.jpg",
   "social": {
     "email": "gudrb963@gmail.com",
     "github": "https://github.com/GHGHGHKO"
@@ -60,7 +60,29 @@ export const siteConfig = {
           "실패 이력 INSERT가 예외 재발생 시 같은 트랜잭션에서 롤백될 위험을 지적했습니다. 트랜잭션 밖에서 기록하도록 한 첫 수정 이후, 증분 리뷰로 다른 자동 로그인 경로의 기록 누락을 추가 발견했습니다. 추가 수정과 PR 병합이 기록됐으며, 오류가 발생해도 실패 이력이 남는 동작은 담당자에게 확인받았습니다.",
           "외부 인증정보의 ID 형식 차이로 정상 데이터가 삭제될 수 있는 경로를 지적해 삭제 중단 조건 반영으로 이어졌습니다.",
           "PR 유예 중 닫기·병합 시 미실행을 확인했습니다. 오탐은 사람이 검토하며 정확도·생산성 개선율은 별도로 검증하지 않았습니다."
-        ]
+        ],
+        "images": [
+          {
+            "src": "https://pub-1d62bbed806549fe95a5676d3fc13a50.r2.dev/code-review-AI-Agent-flow.png",
+            "alt": "Bitbucket PR 이벤트에서 AI 코드 리뷰와 증분 리뷰로 이어지는 실행 흐름",
+            "caption": "코드 리뷰 AI Agent 실행 흐름"
+          }
+        ],
+        "caseStudy": {
+          "title": "로그인 실패 이력·다른 호출 경로 누락",
+          "description": "실패 이력을 저장한 뒤 예외를 다시 던지는 흐름에서, 같은 트랜잭션에 참여한 이력 INSERT가 롤백될 위험을 Agent가 지적했습니다. 담당자가 개발 DB에서 실패 이력이 보이지 않는 현상을 공유했습니다.",
+          "steps": [
+            "트랜잭션 밖에서 실패 이력을 남기도록 한 첫 수정의 후속 커밋을 증분 리뷰했습니다.",
+            "다른 자동 로그인 호출 경로에서 같은 이력 기록이 빠진 점을 추가 발견해 수정으로 연결했습니다.",
+            "추가 수정 후 두 번째 증분 리뷰에서 변경 범위 내 추가 발견 사항이 없었고 PR이 병합됐습니다. 오류가 발생해도 실패 이력이 남는 동작은 담당자에게 확인받았습니다."
+          ],
+          "note": "확인 범위는 해당 PR의 변경과 담당자 확인입니다. 운영 배포 여부와 모든 로그인 경로·예외의 검증을 의미하지 않습니다.",
+          "image": {
+            "src": "https://pub-1d62bbed806549fe95a5676d3fc13a50.r2.dev/login-failed-history-review-case-AI-Agent.png",
+            "alt": "로그인 실패 이력의 롤백 위험 지적과 후속 증분 리뷰에서 다른 자동 로그인 경로 누락을 발견한 사례",
+            "caption": "첫 지적부터 후속 커밋 재검토까지의 리뷰 사례"
+          }
+        }
       }
     },
     {
@@ -88,6 +110,13 @@ export const siteConfig = {
           "2024.06 착수, 2024.12 운영 배포 후 비즈니스 일정에 따라 2025.04 실제 서비스를 오픈했습니다.",
           "우리동네GS·물류센터 소터기·편의점 택배장비·방문택배의 공통 인증에 적용했습니다.",
           "임의 생성 JWT 인증 거부와 개발 환경에서 대칭 키 회전 후 기존 암호문 복호화를 직접 확인했습니다."
+        ],
+        "images": [
+          {
+            "src": "https://pub-1d62bbed806549fe95a5676d3fc13a50.r2.dev/blackpink-common-authentication-and-authorization.png",
+            "alt": "AWS KMS와 Spring Security를 이용한 택배 공통 인증·인가 서비스 구조",
+            "caption": "택배 공통 인증·인가 서비스 구조"
+          }
         ]
       }
     },
