@@ -3,12 +3,12 @@ export const siteConfig = {
   "title": "백엔드 엔지니어 | Java · Spring Boot · AWS",
   "description": "고형규의 백엔드 엔지니어 포트폴리오",
   "accentColor": "#1d4ed8",
-  "profilePhoto": "https://pub-1d62bbed806549fe95a5676d3fc13a50.r2.dev/profile.jpg",
+  "profilePhoto": "/profile.jpg",
   "social": {
     "email": "gudrb963@gmail.com",
     "github": "https://github.com/GHGHGHKO"
   },
-  "aboutMe": "Java·Spring Boot 기반으로 편의점 택배와 통합회원 서비스를 개발해 온 백엔드 엔지니어입니다. 제휴 연동, 공통 인증·인가, 회원 보안 개선, 운영 로그·조회 환경 개선을 맡았습니다. AWS KMS 기반 택배 인증 서버를 설계·구현했고, 로그 적재량 개선과 미처리 업무 복구까지 개발과 운영을 함께 담당했습니다.",
+  "aboutMe": "Java·Spring Boot로 편의점 택배와 통합회원 서비스를 개발하는 백엔드 엔지니어입니다. 공통 인증·인가 설계부터 회원 보안, 제휴 연동, 운영 데이터 복구까지 담당했습니다. 최근에는 코드와 요구사항, 운영 근거를 함께 검토하는 AI Agent를 만들어 개발자의 리뷰와 문제 분석을 돕고 있습니다.",
   "skills": [
     "사내 LLM API 연동",
     "Java 11 (기타 업무 서비스)",
@@ -28,7 +28,7 @@ export const siteConfig = {
   "projects": [
     {
       "name": "AI 코드 리뷰 Agent",
-      "description": "Bitbucket PR의 코드·관련 사용처와 필요 시 운영 데이터를 함께 검토하고 인라인·요약 코멘트를 남기는 Agent를 설계·구현했습니다. 사내 LLM API·AWS Lambda를 연결하고 새 커밋의 증분 리뷰와 실행 제어를 구현했습니다.",
+      "description": "Bitbucket PR 이벤트 기반 자동 리뷰와 새 커밋 증분 리뷰를 설계·구현했습니다. 코드·요구사항·운영 근거를 함께 검토하고, 로그인 실패 이력의 롤백 위험과 다른 호출 경로의 수정 누락을 발견해 추가 수정으로 연결했습니다.",
       "skills": [
         "사내 LLM API 연동",
         "Agent Tool Calling",
@@ -52,19 +52,20 @@ export const siteConfig = {
           "Bitbucket PR 생성·업데이트 Webhook과 AWS Lambda를 연결하고, 비동기 실행·30초 유예·열린 PR 및 최신 커밋 확인을 구현했습니다.",
           "사내 LLM API에 코드와 OpenSearch·Datadog APM·Scouter SQL 조회 도구를 연결해 근거와 불확실성을 구분한 인라인·요약 코멘트를 작성하도록 했습니다.",
           "새 커밋은 이전 분석 문맥과 함께 추가 변경분을 검토하고 수정 여부를 PR 코멘트로 남기도록 했습니다.",
-          "Datadog Agent Observability로 호출 경로·단계별 시간·토큰·추정 비용을 관측하도록 연결했습니다."
+          "Datadog Agent Observability로 MCP 호출 오류·단계별 시간·토큰 사용량·캐시 적중률·추정 비용을 관측했습니다.",
+          "Atlassian MCP로 PR·커밋의 Confluence 링크를 읽어 요구사항 반영 여부를 검토하고, 리뷰 텍스트 4,000자 초과 시 한 단계 낮은 모델을 사용하는 분기 로직을 구현했습니다."
         ],
         "result": [
           "2026.10.19–11.08 공개 글 집계 기준: 리뷰 대상 PR 91건 중 85건에 리뷰 작성 (약 93%). 리뷰 실행 125회 중 새 커밋 증분 리뷰 40회가 포함됩니다. 93%는 리뷰 커버리지이며 정확도가 아닙니다.",
-          "로그인 실패 이력의 트랜잭션 롤백 위험과 다른 자동 로그인 경로의 기록 누락을 지적했고, 수정 후 실패 이력이 남는 동작을 담당자에게 확인받았습니다.",
+          "실패 이력 INSERT가 예외 재발생 시 같은 트랜잭션에서 롤백될 위험을 지적했습니다. 트랜잭션 밖에서 기록하도록 한 첫 수정 이후, 증분 리뷰로 다른 자동 로그인 경로의 기록 누락을 추가 발견했습니다. 추가 수정과 PR 병합이 기록됐으며, 오류가 발생해도 실패 이력이 남는 동작은 담당자에게 확인받았습니다.",
           "외부 인증정보의 ID 형식 차이로 정상 데이터가 삭제될 수 있는 경로를 지적해 삭제 중단 조건 반영으로 이어졌습니다.",
           "PR 유예 중 닫기·병합 시 미실행을 확인했습니다. 오탐은 사람이 검토하며 정확도·생산성 개선율은 별도로 검증하지 않았습니다."
         ]
       }
     },
     {
-      "name": "우리동네GS 택배 인증·인가 서버 (blackpink)",
-      "description": "AWS KMS 기반 stateless 토큰 발급·검증·갱신과 Spring Security 권한 처리를 직접 설계·구현한 프로젝트 (Java 21).",
+      "name": "택배 공통 인증·인가 서비스",
+      "description": "백엔드 개발자 3명 중 인증·인가 설계·구현을 담당했습니다. Redis 세션 장애 경험을 배경으로 stateless 서명 토큰을 선택하고 AWS KMS·IAM과 Spring Security로 발급·검증·갱신 및 서비스별 API 권한을 구현했습니다.",
       "skills": [
         "Java 21",
         "Spring Boot",
@@ -75,17 +76,18 @@ export const siteConfig = {
       "detail": {
         "problem": "우리동네GS 앱과 택배 서비스 연동에서 호출 주체별 인증과 고객 데이터 접근 제어가 필요했습니다.",
         "analyze": [
-          "우리동네GS 앱·홈페이지·현장 장비 등 연동 주체별 인증과 API 권한을 구분해야 했습니다.",
-          "토큰에서 고객 식별자를 추출하는 인증 단계와 API의 고객 데이터 조회를 분리해 처리했습니다."
+          "기존 Redis 세션 클러스터 장애 경험을 바탕으로 신규 공통 인증 서비스에 stateless 서명 토큰 방식을 선택했습니다.",
+          "JWT sub의 고객 식별자 추측 위험을 고려해 암호화하고, 개인키를 서버에 직접 보관하지 않도록 AWS KMS를 선택했습니다."
         ],
         "action": [
-          "AWS KMS 서명·암호화를 결합한 토큰 발급·검증·갱신 흐름과 Spring Security 필터·인가 규칙을 설계·구현했습니다.",
-          "JWT sub의 인접 식별자 추측 위험을 고려해 고객 식별자를 암호화하고, KMS Verify·Decrypt·GenerateDataKey를 사용하는 토큰 발급·검증·갱신 흐름을 구현했습니다.",
-          "IAM 접근 제어와 Spring Security Filter Chain의 서비스·장비별 API 권한 처리를 구성했습니다."
+          "동료의 RS256 제안을 반영해 KMS Sign·Verify 기반 토큰 발급·검증·갱신과 IAM 접근 제어를 구현했습니다. 요청마다 KMS Verify로 서명을 검증합니다.",
+          "시작 시 GenerateDataKey로 발급한 데이터 키를 메모리에서 재사용하고, JWT에는 암호화된 데이터 키를 담았습니다. 수신 Pod는 KMS Decrypt로 키를 복원하도록 구현했습니다.",
+          "Spring Security Filter Chain에서 서비스·장비별 API 권한을 확인하고 sub를 복호화·추출한 뒤, API가 해당 고객 PK로 데이터를 조회하도록 구성했습니다."
         ],
         "result": [
-          "임의 생성 JWT의 인증 거부와 개발 환경 대칭 암호화 키 회전 후 기존 암호문의 복호화를 확인했습니다.",
-          "우리동네GS·물류센터 소터기·편의점 택배장비·방문택배 등 공통 인증 적용을 지원했습니다. 전체 장비 인증을 일괄 전환한 성과로 확대하지 않습니다."
+          "2024.06 착수, 2024.12 운영 배포 후 비즈니스 일정에 따라 2025.04 실제 서비스를 오픈했습니다.",
+          "우리동네GS·물류센터 소터기·편의점 택배장비·방문택배의 공통 인증에 적용했습니다.",
+          "임의 생성 JWT 인증 거부와 개발 환경에서 대칭 키 회전 후 기존 암호문 복호화를 직접 확인했습니다."
         ]
       }
     },
@@ -216,6 +218,7 @@ export const siteConfig = {
         "GS25·GSSHOP 통합회원의 출시 이후 인증·회원 보안 개선과 운영 로그·조회 환경을 담당",
         "AI 코드 리뷰 Agent 설계·구현: Bitbucket PR과 AWS Lambda, 사내 LLM API를 연결해 코드·사용처와 필요 시 로그·APM·SQL을 검토하고 증분 리뷰·PR 코멘트 작성 자동화 (2026.10–현재)",
         "2026.10.19–11.08 공개 집계에서 대상 PR 91건 중 85건 리뷰 (약 93%, 정확도가 아닌 리뷰 커버리지). 개발자의 코드 수정과 검증으로 이어진 사례를 회사 기술 블로그에 기고",
+        "Atlassian MCP 기반 Confluence 요구사항 검토와 Datadog Agent Observability 연동. 증분 리뷰로 로그인 실패 이력의 다른 호출 경로 누락을 발견해 추가 수정으로 연결",
         "AI 장애 분석 Agent 구현: Datadog Monitor → Workflow → Lambda를 연결해 APM·외부 연동 로그·Scouter SQL을 분석하고 결과 전달 자동화. 자동 복구·운영 변경은 수행하지 않음",
         "Nuxt·회원 API 로그 개선분에서 트래픽 보정 후 약 43.5GB/일 적재량 감소 확인 (2026.09 비교 구간)",
         "2026.08부터 ISMS-P·계정 도용 방지 프로젝트 IT Leader로 외주 개발자 2명 온보딩·코드 리뷰, DB 테이블·인덱스·권한 관리 및 서비스 일정 조율"
@@ -274,7 +277,7 @@ export const siteConfig = {
     {
       "school": "건국대학교 글로컬캠퍼스",
       "degree": "컴퓨터공학과 학사",
-      "dateRange": "2014.03 – 2020.02",
+      "dateRange": "2014.03 – 2021.02",
       "achievements": [
         "학과 실습 서버 유지보수 및 CentOS에서 Ubuntu로의 전환",
         "신입생 계정 발급·졸업생 계정 차단, 사용자별 웹서버·DB 계정 제공 및 fork 프로세스 관리",
