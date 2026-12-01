@@ -52,34 +52,28 @@ const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
                           {project.description}
                         </p>
                         {detail?.images?.length > 0 && (
-                          <div class="flex items-center gap-4 rounded-lg border border-blue-100 bg-blue-50/60 p-3 sm:p-4 group-hover:border-blue-300 group-focus-visible:border-blue-300 transition-colors">
-                            <div class="w-20 sm:w-28 h-16 sm:h-20 shrink-0 overflow-hidden rounded-md border border-gray-200 bg-white" aria-hidden="true">
-                              <img
-                                src={detail.images[0].src}
-                                alt=""
-                                loading="lazy"
-                                decoding="async"
-                                class="w-full h-full object-contain"
-                              />
+                          <div class="space-y-3 rounded-lg border border-blue-100 bg-blue-50/60 p-3 sm:p-4 group-hover:border-blue-300 group-focus-visible:border-blue-300 transition-colors">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                              <span class="text-sm font-semibold text-blue-700">{detail.caseStudy ? "흐름도와 리뷰 사례 보기" : "흐름도 보기"}</span>
+                              <span class="text-xs text-gray-500">클릭해서 자세히 보기</span>
                             </div>
-                            <div class="min-w-0 space-y-1">
-                              <span class="inline-flex flex-wrap items-center gap-1.5 text-sm font-semibold text-blue-700">
-                                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                  <rect x="8" y="2" width="8" height="5" rx="1" />
-                                  <path d="M12 7v5M5 17v-5h14v5" />
-                                  <rect x="2" y="17" width="6" height="5" rx="1" />
-                                  <rect x="16" y="17" width="6" height="5" rx="1" />
-                                </svg>
-                                흐름도 보기
-                                {detail.caseStudy && <span class="rounded bg-white px-1.5 py-0.5 text-xs text-blue-600">리뷰 사례 포함</span>}
-                              </span>
-                              <span class="block text-sm text-gray-600 leading-relaxed">
-                                {detail.caseStudy
-                                  ? "AI는 수정이 빠진 로그인 경로를 어떻게 찾았을까요?"
-                                  : "토큰 발급부터 권한 확인까지, 어떻게 연결될까요?"}
-                              </span>
-                              <span class="block text-xs text-gray-500">클릭해서 설계 흐름을 확인하세요</span>
+                            <div class:list={["grid gap-3", detail.caseStudy ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"]}>
+                              {[...detail.images, ...(detail.caseStudy?.image ? [detail.caseStudy.image] : [])].map((image: { src: string; alt: string }, imageIndex: number) => (
+                                <div class="min-w-0 overflow-hidden rounded-md border border-blue-100 bg-white">
+                                  <div class="h-32 sm:h-36 p-2">
+                                    <img src={image.src} alt={image.alt} loading="lazy" decoding="async" class="w-full h-full object-contain" />
+                                  </div>
+                                  <span class="block border-t border-gray-100 px-3 py-2 text-sm font-medium text-gray-700">
+                                    {imageIndex === 0 ? (detail.caseStudy ? "AI 코드 리뷰 실행 흐름" : "공통 인증·인가 구조") : "로그인 실패 이력 누락 발견 사례"}
+                                  </span>
+                                </div>
+                              ))}
                             </div>
+                            <span class="block text-sm text-gray-600 leading-relaxed">
+                              {detail.caseStudy
+                                ? "AI는 수정이 빠진 로그인 경로를 어떻게 찾았을까요?"
+                                : "토큰 발급부터 권한 확인까지, 어떻게 연결될까요?"}
+                            </span>
                           </div>
                         )}
                         {(project as any).links && (project as any).links.length > 0 && (
