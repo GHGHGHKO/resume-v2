@@ -254,7 +254,7 @@ export const siteConfig = {
       ]
     },
     {
-      "company": "GS네트웍스 → GS리테일 | GS25 라이프스타일플랫폼팀",
+      "company": "GS네트웍스 → GS리테일 | GS25 생활플랫폼팀",
       "title": "매니저 · 백엔드 엔지니어",
       "dateRange": "2021.08 – 2025.10 (2022.10 소속 변경)",
       "bullets": [
