@@ -99,12 +99,7 @@ export const siteConfig = {
         "Spring Boot / WebFlux",
         "Redis"
       ],
-      "links": [
-        { "name": "서비스", "url": "https://about.runmarket.cc/" },
-        { "name": "웹 기록 화면", "url": "https://github.com/runmarket-cc/runmarket-front/commit/3613ad29b3eb8457e0b1a6404342b751f6812def" },
-        { "name": "앱 저장·동기화", "url": "https://github.com/runmarket-cc/runmarket-app/commit/7a6cb3472ed46a250a75658a742ec249d73820cc" },
-        { "name": "모바일 QA PR", "url": "https://github.com/runmarket-cc/runmarket-app/pull/58" }
-      ],
+      "links": [],
       "detail": {
         "problem": "달리는 중 네트워크가 끊겨도 기록을 잃지 않고, 달린 뒤에는 거리·페이스·이동 경로를 웹에서 확인할 수 있어야 했습니다.",
         "analyze": [
