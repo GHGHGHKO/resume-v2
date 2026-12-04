@@ -2,17 +2,21 @@
 
 [gudrb963@gmail.com](mailto:gudrb963@gmail.com) · [GitHub](https://github.com/GHGHGHKO) · [웹 포트폴리오](https://feelsgoodfrog.vercel.app/)
 
-## RunMarket | AI 보조 개인 프로젝트
+## RunMarket | 앱에서 뛴 기록을 웹에서 다시 보기
 
-[서비스 소개](https://about.runmarket.cc) · [GitHub](https://github.com/runmarket-cc/runmarket-pacer) · iOS App Store 및 Google Play 출시
+[서비스 소개](https://about.runmarket.cc) · [웹 기록 화면](https://github.com/runmarket-cc/runmarket-front/commit/3613ad29b3eb8457e0b1a6404342b751f6812def) · [모바일 QA PR](https://github.com/runmarket-cc/runmarket-app/pull/58) · [백엔드](https://github.com/runmarket-cc/runmarket-pacer)
 
-러너 위치 공유 서비스를 AI 도구를 활용해 제작했습니다. 생성 코드를 직접 검토했다고 주장하지 않으며, 구현 사실과 검증된 성능을 구분합니다.
+React Native 앱에서 러닝 기록을 SQLite에 저장하고 전송 실패 시 같은 기록을 재전송하게 했습니다. Spring 기록 조회 API를 추가하고, Next.js 마이페이지에서 요약·목록·Leaflet 지도 상세로 기록을 볼 수 있게 했습니다. 러너 화면 변경에서 회귀 테스트 11건과 TypeScript 검사를 통과했습니다. 별도 CI에서 Android 디버그 APK와 iOS 시뮬레이터 빌드를 확인했으며 실기기 E2E 검증과는 구분합니다.
 
 ### 구성과 운영
 
 - 앱 기능은 수동으로 확인했습니다. 서비스에는 러너 위치 송신과 관전자 구독 경로가 있으나, 현재 자료는 전체 송수신 성능을 입증하지 않습니다.
 - k6 예비 실험은 **러너 위치 송신 경로에 한정**됐습니다. 관전자 구독·브로드캐스트와 전체 서비스 용량은 검증하지 않았습니다.
 - 높은 부하에서 클라이언트 UI 크래시가 관찰됐습니다. 1,000명 수용, 0% 오류율, RTT 수치를 성능 성과로 제시하지 않습니다.
+
+## 방문택배 | 현업이 직접 확인하는 운영 지표
+
+방문택배 현업을 위해 Datadog에 접수·환불 실시간 대시보드와 건수 감소 알림을 만들고, 운송장 번호로 처리 흐름을 찾도록 로그를 표준화했습니다. 오픈 후 외부 상태 코드 매핑 누락으로 환불 등이 미처리된 **86건**을 공통코드 등록과 배치 재실행으로 복구하고, DB 상태·고객 환불 완료 메시지·알림톡 발송 기록까지 확인했습니다.
 
 ## IDC → AWS: 배치 플랫폼 이관과 운영 내재화
 
@@ -42,4 +46,4 @@
 2025.10부터 참여했으며 2024년 초기 구축·데이터 이관은 본인 기여가 아닙니다.
 
 - OTP 우회·타 계정 정보 접근 취약점을 수정하고 CI 암호화 경로를 개선했습니다.
-- 중복 요청 파라미터 로그 **155건**을 정리했습니다. 트래픽 보정 비교에서 본인 담당 변경분 약 **43.5GB/일**, 팀 1차 배포 전체 약 **87GB/일(40.7%)**의 적재량 감소를 확인했습니다.
+- OpenSearch 비용을 낮추기 위해 AI가 짚은 Nuxt 디버그 로그와 회원 API의 중복 요청·응답 로그를 검증·정리했습니다. 트래픽을 보정한 운영 비교에서 담당 범위 적재량이 약 **43.5GB/일** 줄었습니다. OpenSearch 보존 기간을 **7일 → 2일**로 줄여 노드를 소형화하고, 기존 S3 로그용 Athena 외부 테이블을 만들어 날짜별로 최대 **1년**까지 조회할 수 있게 했습니다.
