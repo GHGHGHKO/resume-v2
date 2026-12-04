@@ -197,13 +197,13 @@ const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
             </figure>
           ))}
           <div>
-            <h4 class="text-sm font-bold uppercase tracking-widest mb-2" style={`color: ${siteConfig.accentColor}`}>Problem</h4>
+            <h4 class="text-sm font-bold uppercase tracking-widest mb-2" style={`color: ${siteConfig.accentColor}`}>사용자와 문제</h4>
             <p class="text-sm sm:text-base text-gray-600 leading-relaxed">{detail.problem}</p>
           </div>
 
           <!-- Analyze -->
           <div>
-            <h4 class="text-sm font-bold uppercase tracking-widest mb-2" style={`color: ${siteConfig.accentColor}`}>Analyze</h4>
+            <h4 class="text-sm font-bold uppercase tracking-widest mb-2" style={`color: ${siteConfig.accentColor}`}>설계 판단</h4>
             <ul class="space-y-2">
               {detail.analyze.map((item: string) => (
                 <li class="flex items-start gap-2 text-sm sm:text-base text-gray-600">
@@ -216,7 +216,7 @@ const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
 
           <!-- Action -->
           <div>
-            <h4 class="text-sm font-bold uppercase tracking-widest mb-2" style={`color: ${siteConfig.accentColor}`}>Action</h4>
+            <h4 class="text-sm font-bold uppercase tracking-widest mb-2" style={`color: ${siteConfig.accentColor}`}>내가 구현한 범위</h4>
             <ul class="space-y-2">
               {detail.action.map((item: string) => (
                 <li class="flex items-start gap-2 text-sm sm:text-base text-gray-600">
@@ -229,7 +229,7 @@ const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
 
           <!-- Result -->
           <div>
-            <h4 class="text-sm font-bold uppercase tracking-widest mb-2" style={`color: ${siteConfig.accentColor}`}>Result</h4>
+            <h4 class="text-sm font-bold uppercase tracking-widest mb-2" style={`color: ${siteConfig.accentColor}`}>운영 결과와 검증 범위</h4>
             <ul class="space-y-2">
               {detail.result.map((item: string) => (
                 <li class="flex items-start gap-2 text-sm sm:text-base text-gray-600">
