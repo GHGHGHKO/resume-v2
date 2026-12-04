@@ -8,7 +8,7 @@ export const siteConfig = {
     "email": "gudrb963@gmail.com",
     "github": "https://github.com/GHGHGHKO"
   },
-  "aboutMe": "Java·Spring Boot로 편의점 택배와 통합회원 서비스를 개발하는 백엔드 엔지니어입니다. 동료 개발자가 병합 전에 변경 누락을 찾을 수 있도록 AI 코드 리뷰를 설계·도입했습니다. 개인 프로젝트 RunMarket에서는 Spring API와 Next.js 웹, React Native 앱을 연결했습니다. 현업이 처리 현황을 한눈에 보고 이상 징후를 빠르게 알아차릴 수 있게 만들고, 실제 업무가 끝까지 처리되는지 확인합니다.",
+  "aboutMe": "Java·Spring Boot로 편의점 택배와 통합회원 서비스를 개발하는 백엔드 엔지니어입니다. 최근에는 동료 개발자가 병합 전에 변경 누락을 찾을 수 있도록 AI 코드 리뷰를 설계하고 도입했습니다. 코드와 운영 근거를 연결하고, 리뷰 코멘트가 실제 수정으로 이어졌는지 후속 커밋과 개발자 조치 내역으로 확인했습니다.",
   "skills": [
     "사내 LLM API 연동",
     "Java 11 (기타 업무 서비스)",
@@ -90,7 +90,7 @@ export const siteConfig = {
     },
     {
       "name": "RunMarket | 앱에서 뛴 기록을 웹에서 다시 보기",
-      "description": "React Native 앱에서 네트워크가 끊겨도 러닝 기록을 저장하고 전송을 재시도하게 했습니다. Spring API로 조회하고 Next.js 마이페이지에서 기록과 이동 경로를 보도록 연결했습니다.",
+      "description": "달리는 중 인터넷이 끊겨도 기록은 앱에 남습니다. 연결이 돌아오면 전송을 재시도해 달린 거리와 페이스, 이동 경로를 웹에서 다시 볼 수 있도록 만들었습니다.",
       "skills": [
         "TypeScript",
         "Next.js",
@@ -214,7 +214,7 @@ export const siteConfig = {
     },
     {
       "name": "편의점택배 제휴·방문택배 백엔드",
-      "description": "현업이 방문택배 접수·환불 건수를 볼 수 있도록 Datadog 대시보드와 알림을 만들고, 운송장 번호로 처리 흐름을 추적하게 했습니다. 오픈 후 미처리 86건을 복구하고 고객 환불과 알림톡 발송까지 확인했습니다.",
+      "description": "현업이 방문택배 접수·환불 현황을 한눈에 보고 건수가 줄면 알아차릴 수 있도록 Datadog 대시보드와 알림을 만들었습니다. 오픈 후 환불 누락이 생겼을 때는 운송장 번호로 처리 흐름을 추적해 미처리 86건을 복구했고, 고객 환불과 알림톡 발송까지 확인했습니다.",
       "skills": [
         "Java 11",
         "Spring Boot",
