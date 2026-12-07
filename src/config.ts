@@ -8,7 +8,7 @@ export const siteConfig = {
     "email": "gudrb963@gmail.com",
     "github": "https://github.com/GHGHGHKO"
   },
-  "aboutMe": "Java·Spring Boot로 편의점 택배와 통합회원 서비스를 개발하는 백엔드 엔지니어입니다. 최근에는 동료 개발자가 병합 전에 변경 누락을 찾을 수 있도록 AI 코드 리뷰를 설계하고 도입했습니다. 코드와 운영 근거를 연결하고, 리뷰 코멘트가 실제 수정으로 이어졌는지 후속 커밋과 개발자 조치 내역으로 확인했습니다.",
+  "aboutMe": "Java·Spring Boot로 편의점 택배와 통합회원 서비스를 개발하는 AI 서비스 엔지니어입니다. 최근에는 동료 개발자가 병합 전에 변경 누락을 찾을 수 있도록 AI 코드 리뷰를 설계하고 도입했습니다. 코드와 운영 근거를 연결하고, 리뷰 코멘트가 실제 수정으로 이어졌는지 후속 커밋과 개발자 조치 내역으로 확인했습니다.",
   "skills": [
     "사내 LLM API 연동",
     "Java 11 (기타 업무 서비스)",
@@ -238,7 +238,7 @@ export const siteConfig = {
   "experience": [
     {
       "company": "GS리테일 | 통합서비스팀",
-      "title": "매니저 · 백엔드 엔지니어",
+      "title": "AI 서비스 엔지니어",
       "dateRange": "2025.10 – 현재",
       "bullets": [
         "GS25·GSSHOP 통합회원의 출시 이후 인증·회원 보안 개선과 운영 로그·조회 환경을 담당",
@@ -252,7 +252,7 @@ export const siteConfig = {
     },
     {
       "company": "GS네트웍스 → GS리테일 | GS25 생활플랫폼팀",
-      "title": "매니저 · 백엔드 엔지니어",
+      "title": "AI 서비스 엔지니어",
       "dateRange": "2021.08 – 2025.10 (2022.10 소속 변경)",
       "bullets": [
         "blackpink 인증·인가 서버의 KMS 기반 토큰 흐름과 Spring Security 권한 처리 설계·구현 (Java 21)",
