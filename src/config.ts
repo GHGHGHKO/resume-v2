@@ -1,6 +1,6 @@
 export const siteConfig = {
   "name": "고형규",
-  "title": "백엔드 엔지니어 | Java · Spring Boot · AWS",
+  "title": "AI 서비스 엔지니어 | Java · Spring Boot · AWS",
   "description": "고형규의 백엔드 엔지니어 포트폴리오",
   "accentColor": "#1d4ed8",
   "profilePhoto": "https://pub-1d62bbed806549fe95a5676d3fc13a50.r2.dev/profile.jpg",
